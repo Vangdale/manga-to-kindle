@@ -1,75 +1,91 @@
 # 📖 Manga to Kindle
 
-App de escritorio para descargar manga desde la web y convertirlo a formatos compatibles con Kindle.
+A desktop app that downloads manga from the web and converts it to Kindle-compatible formats.
 
-## Características
+No configuration needed — just paste the chapter URL and hit download.
 
-- Pega una URL y la app detecta las imágenes automáticamente
-- Optimización de imágenes para pantallas e-ink (escala de grises, contraste, resolución)
-- Múltiples formatos de salida: EPUB, PDF, CBZ
-- Perfiles para distintos modelos de Kindle (Paperwhite, Basic, Oasis, Scribe)
-- Interfaz sencilla: pegar, elegir formato, descargar
+## Features
 
-## Instalación
+- **Auto-detection** — paste any manga reader URL and the app figures out the rest
+- **Kindle-optimized images** — resized, converted to grayscale, and contrast-adjusted for e-ink screens
+- **Multiple output formats** — EPUB, PDF, and CBZ
+- **Device profiles** — presets for Paperwhite, Basic, Oasis, and Scribe
+- **Simple UI** — paste, choose format, download. That's it.
 
-### Descargar el instalador
+## Installation
 
-Ve a [Releases](../../releases) y descarga el `.exe` de la última versión.
+### Download
 
-### Desde el código fuente
+Head to [Releases](../../releases) and grab the latest `.exe` installer.
 
-Necesitas [Node.js](https://nodejs.org/) v18 o superior.
+### From source
+
+Requires [Node.js](https://nodejs.org/) v18+.
 
 ```bash
-git clone https://github.com/TU_USUARIO/manga-to-kindle.git
+git clone https://github.com/YOUR_USERNAME/manga-to-kindle.git
 cd manga-to-kindle
 npm install
 npx electron .
 ```
 
-## Uso desde terminal (CLI)
+## CLI Usage
 
-También puedes usarlo sin interfaz gráfica:
+You can also use it from the terminal without the GUI:
 
 ```bash
-# EPUB para Paperwhite (por defecto)
-node src/index.js "URL_DEL_CAPITULO"
+# EPUB for Paperwhite (default)
+node src/index.js "CHAPTER_URL"
 
-# PDF para Kindle Scribe
-node src/index.js "URL_DEL_CAPITULO" --format pdf --device scribe
+# PDF for Kindle Scribe
+node src/index.js "CHAPTER_URL" --format pdf --device scribe
 
-# CBZ manteniendo color
-node src/index.js "URL_DEL_CAPITULO" --format cbz --no-grayscale
+# CBZ keeping color
+node src/index.js "CHAPTER_URL" --format cbz --no-grayscale
 
-# Ver opciones
+# Show all options
 node src/index.js --help
 ```
 
-## Formatos soportados
+## Output Formats
 
-| Formato | Descripción | Mejor para |
-|---------|-------------|------------|
-| EPUB | Formato nativo Kindle | Send to Kindle, uso general |
-| PDF | Optimizado para e-ink | Lectura a pantalla completa |
-| CBZ | Comic Book Archive | Lectores con KOReader |
+| Format | Description | Best for |
+|--------|-------------|----------|
+| EPUB | Native Kindle format | Send to Kindle, general use |
+| PDF | E-ink optimized | Full-screen reading |
+| CBZ | Comic Book Archive | Readers with KOReader |
 
-## Dispositivos Kindle
+## Kindle Profiles
 
-| Modelo | Resolución |
-|--------|------------|
-| Paperwhite | 1072 x 1448 |
-| Basic | 758 x 1024 |
-| Oasis | 1264 x 1680 |
-| Scribe | 1860 x 2480 |
+| Model | Resolution |
+|-------|------------|
+| Paperwhite | 1072 × 1448 |
+| Basic | 758 × 1024 |
+| Oasis | 1264 × 1680 |
+| Scribe | 1860 × 2480 |
 
-## Tecnologías
+## How It Works
 
-- Electron + React (interfaz)
-- Puppeteer (scraping)
-- Sharp (procesamiento de imágenes)
-- Archiver (generación EPUB/CBZ)
-- PDFKit (generación PDF)
+1. **Scraping** — Puppeteer loads the chapter page, scrolls to trigger lazy-loaded images, and uses heuristics to identify manga pages (filters out ads, icons, and banners by size)
+2. **Processing** — Sharp resizes images to the target Kindle resolution, converts to grayscale, boosts contrast for e-ink, and applies light sharpening
+3. **Export** — the processed images are packaged into the chosen format (EPUB, PDF, or CBZ)
 
-## Licencia
+## Tech Stack
+
+- **Electron** + **React** — desktop UI
+- **Puppeteer** — web scraping
+- **Sharp** — image processing
+- **Archiver** — EPUB and CBZ generation
+- **PDFKit** — PDF generation
+
+## Building
+
+```bash
+npm run build
+```
+
+The installer will be generated in the `release/` folder.
+
+## License
 
 MIT
