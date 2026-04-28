@@ -1,0 +1,8 @@
+node_modules/
+output/
+release/
+dist/
+dist-renderer/
+*.epub
+*.cbz
+*.pdf

@@ -1,0 +1,50 @@
+{
+  "name": "manga-to-kindle",
+  "version": "1.0.0",
+  "description": "Descarga manga de la web y conviértelo a formatos compatibles con Kindle",
+  "type": "module",
+  "main": "src/main/index.js",
+  "author": "Tu nombre",
+  "license": "MIT",
+  "scripts": {
+    "cli": "node src/index.js",
+    "electron": "npx electron .",
+    "build": "electron-builder"
+  },
+  "build": {
+    "appId": "com.mangatokindle.app",
+    "productName": "Manga to Kindle",
+    "files": [
+      "src/**/*",
+      "!src/renderer/dist/**"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.png"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": false,
+      "createDesktopShortcut": true,
+      "shortcutName": "Manga to Kindle"
+    },
+    "directories": {
+      "output": "release"
+    }
+  },
+  "dependencies": {
+    "archiver": "^7.0.0",
+    "pdfkit": "^0.15.0",
+    "puppeteer": "^23.0.0",
+    "react": "^18.3.0",
+    "react-dom": "^18.3.0",
+    "sharp": "^0.33.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.0",
+    "electron": "^32.0.0",
+    "electron-builder": "^25.0.0",
+    "vite": "^5.4.0"
+  }
+}
